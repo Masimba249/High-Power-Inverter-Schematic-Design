@@ -1,0 +1,533 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD23\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">8/26/2024</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">1:16:16 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc" class="file"><acronym title="C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc">C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">67</td></tr>
+</table>
+</td>
+</table><a name="IDWMWSZ02JSKJEF55ECIQ3WNNYHG1NB3YCLIJXWUESZM3IOHNCWBAM"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID323JUA2AMVK3DW1H0U1H4LCGEGKGKYAJAE1BXOBUGJK5B55DDJI">Clearance Constraint (Gap=9mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDWQKVFSK2HCEOMO51B5LWRGGP0FMFKRXKMSS5VQFHIN3OXULEPSJD">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDU1F4AO4IORMNFDDREPZOWMZ2SMOWKWEZ1JQWWFBK2CXMW4P1ZWJC">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4WEBQFKRTBTRJGRL13JGCNGBPMWV0IL5X2CWJFDCV1MN1RQR0XTL">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZ3KDZGC40XB4K1CMLGMSU1QG3PYFDAKN54JJJAIBUAOMFDCJVJYD">Width Constraint (Min=10mil) (Max=10mil) (Preferred=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDPICFFAEINZ5RODE0JQLPFZV1XJCG5ZEX51XQB5JBKJXTFPHTYFPL">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID24PR0CA3AMSTDCN2A0JQE0ZWXJ0MNGRA2OL3TAOZZRNLQLRYP0MN">Hole Size Constraint (Min=1mil) (Max=100mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNZIT4XLJZSGPPOPXN0IVEYVU45ELC11EXLSKXMFVKQA4NGLLRGO">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQ0VTHICHZUVJPCI5U2UVLAZVLORZHMJV0PLDX2OXRZ3MKVZ0TN1B">Minimum Solder Mask Sliver (Gap=10mil) (All),(All)</a></td>
+<td class="column2">59</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDJTAZ3FL2ENIOIK2GKIJKEJOAZGFUUGZ0TNPVGIBG0BYKL5X2X4WK">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</a></td>
+<td class="column2">8</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDFNQQL5DUEUOFKA3O1MKUQKY1XDGG123HWF5TGML4ELWI23O31SSC">Silk to Silk (Clearance=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDSOTAXMV1IQWUN4CWQE3JVG0ZWO3GAPI0GAD5X5HFRDMADKS0EBG">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJQSDJNJYWRCNFRGEO4EDXRYLVKJBLSUDHZ3O3KPAH2RZ0BDYVAXL">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">67</td>
+</tr>
+</table><br><a name="IDQ0VTHICHZUVJPCI5U2UVLAZVLORZHMJV0PLDX2OXRZ3MKVZ0TN1B"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=10mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4439.375mil|Location2.X=4450.625mil|Location1.Y=1681.832mil|Location2.Y=1693.082mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4439.375mil|Location2.X=4450.625mil|Location1.Y=1681.832mil|Location2.Y=1693.082mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad C10-1(4413.504mil,1720mil) on Top Layer And Pad C10-2(4476.496mil,1720mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1974.375mil|Location2.X=1985.625mil|Location1.Y=1743.722mil|Location2.Y=1754.972mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1974.375mil|Location2.X=1985.625mil|Location1.Y=1743.722mil|Location2.Y=1754.972mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (9.715mil &lt; 10mil) Between Pad C15-1(1946.536mil,1775mil) on Top Layer And Pad C15-2(2013.464mil,1775mil) on Top Layer [Top Solder] Mask Sliver [9.715mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5069.375mil|Location2.X=5080.625mil|Location1.Y=2586.832mil|Location2.Y=2598.082mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5069.375mil|Location2.X=5080.625mil|Location1.Y=2586.832mil|Location2.Y=2598.082mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad C5-1(5043.504mil,2625mil) on Top Layer And Pad C5-2(5106.496mil,2625mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4715.871mil|Location2.X=4727.121mil|Location1.Y=1681.832mil|Location2.Y=1693.082mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4715.871mil|Location2.X=4727.121mil|Location1.Y=1681.832mil|Location2.Y=1693.082mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad C7-1(4690mil,1720mil) on Top Layer And Pad C7-2(4752.992mil,1720mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5789.375mil|Location2.X=5800.625mil|Location1.Y=3551.832mil|Location2.Y=3563.082mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5789.375mil|Location2.X=5800.625mil|Location1.Y=3551.832mil|Location2.Y=3563.082mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (3.811mil &lt; 10mil) Between Pad C8-1(5763.504mil,3590mil) on Top Layer And Pad C8-2(5826.496mil,3590mil) on Top Layer [Top Solder] Mask Sliver [3.811mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2488.863mil|Location2.Y=2500.113mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2488.863mil|Location2.Y=2500.113mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-1(3426.614mil,2510.236mil) on Top Layer And Pad IC1-2(3426.614mil,2478.74mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3521.383mil|Location2.X=3532.633mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3521.383mil|Location2.X=3532.633mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-10(3511.26mil,2236.614mil) on Top Layer And Pad IC1-11(3542.756mil,2236.614mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3489.887mil|Location2.X=3501.137mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3489.887mil|Location2.X=3501.137mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-10(3511.26mil,2236.614mil) on Top Layer And Pad IC1-9(3479.764mil,2236.614mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3552.879mil|Location2.X=3564.129mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3552.879mil|Location2.X=3564.129mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-11(3542.756mil,2236.614mil) on Top Layer And Pad IC1-12(3574.252mil,2236.614mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3584.375mil|Location2.X=3595.625mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3584.375mil|Location2.X=3595.625mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-12(3574.252mil,2236.614mil) on Top Layer And Pad IC1-13(3605.748mil,2236.614mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3615.871mil|Location2.X=3627.121mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3615.871mil|Location2.X=3627.121mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-13(3605.748mil,2236.614mil) on Top Layer And Pad IC1-14(3637.244mil,2236.614mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3647.367mil|Location2.X=3658.617mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3647.367mil|Location2.X=3658.617mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-14(3637.244mil,2236.614mil) on Top Layer And Pad IC1-15(3668.74mil,2236.614mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3678.863mil|Location2.X=3690.113mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3678.863mil|Location2.X=3690.113mil|Location1.Y=2215.241mil|Location2.Y=2226.491mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-15(3668.74mil,2236.614mil) on Top Layer And Pad IC1-16(3700.236mil,2236.614mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2299.887mil|Location2.Y=2311.137mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2299.887mil|Location2.Y=2311.137mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-17(3753.386mil,2289.764mil) on Top Layer And Pad IC1-18(3753.386mil,2321.26mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2331.383mil|Location2.Y=2342.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2331.383mil|Location2.Y=2342.633mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-18(3753.386mil,2321.26mil) on Top Layer And Pad IC1-19(3753.386mil,2352.756mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2362.879mil|Location2.Y=2374.129mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2362.879mil|Location2.Y=2374.129mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-19(3753.386mil,2352.756mil) on Top Layer And Pad IC1-20(3753.386mil,2384.252mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2457.367mil|Location2.Y=2468.617mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2457.367mil|Location2.Y=2468.617mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-2(3426.614mil,2478.74mil) on Top Layer And Pad IC1-3(3426.614mil,2447.244mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2394.375mil|Location2.Y=2405.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2394.375mil|Location2.Y=2405.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-20(3753.386mil,2384.252mil) on Top Layer And Pad IC1-21(3753.386mil,2415.748mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2425.871mil|Location2.Y=2437.121mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2425.871mil|Location2.Y=2437.121mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-21(3753.386mil,2415.748mil) on Top Layer And Pad IC1-22(3753.386mil,2447.244mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2457.367mil|Location2.Y=2468.617mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2457.367mil|Location2.Y=2468.617mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-22(3753.386mil,2447.244mil) on Top Layer And Pad IC1-23(3753.386mil,2478.74mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2488.863mil|Location2.Y=2500.113mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3763.509mil|Location2.X=3774.759mil|Location1.Y=2488.863mil|Location2.Y=2500.113mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-23(3753.386mil,2478.74mil) on Top Layer And Pad IC1-24(3753.386mil,2510.236mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3678.863mil|Location2.X=3690.113mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3678.863mil|Location2.X=3690.113mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-25(3700.236mil,2563.386mil) on Top Layer And Pad IC1-26(3668.74mil,2563.386mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3647.367mil|Location2.X=3658.617mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3647.367mil|Location2.X=3658.617mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-26(3668.74mil,2563.386mil) on Top Layer And Pad IC1-27(3637.244mil,2563.386mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3615.871mil|Location2.X=3627.121mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3615.871mil|Location2.X=3627.121mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-27(3637.244mil,2563.386mil) on Top Layer And Pad IC1-28(3605.748mil,2563.386mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3584.375mil|Location2.X=3595.625mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3584.375mil|Location2.X=3595.625mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-28(3605.748mil,2563.386mil) on Top Layer And Pad IC1-29(3574.252mil,2563.386mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3552.879mil|Location2.X=3564.129mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3552.879mil|Location2.X=3564.129mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-29(3574.252mil,2563.386mil) on Top Layer And Pad IC1-30(3542.756mil,2563.386mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2425.871mil|Location2.Y=2437.121mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2425.871mil|Location2.Y=2437.121mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-3(3426.614mil,2447.244mil) on Top Layer And Pad IC1-4(3426.614mil,2415.748mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3521.383mil|Location2.X=3532.633mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3521.383mil|Location2.X=3532.633mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-30(3542.756mil,2563.386mil) on Top Layer And Pad IC1-31(3511.26mil,2563.386mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3489.887mil|Location2.X=3501.137mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3489.887mil|Location2.X=3501.137mil|Location1.Y=2542.013mil|Location2.Y=2553.263mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-31(3511.26mil,2563.386mil) on Top Layer And Pad IC1-32(3479.764mil,2563.386mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2394.375mil|Location2.Y=2405.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2394.375mil|Location2.Y=2405.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-4(3426.614mil,2415.748mil) on Top Layer And Pad IC1-5(3426.614mil,2384.252mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2362.879mil|Location2.Y=2374.129mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2362.879mil|Location2.Y=2374.129mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-5(3426.614mil,2384.252mil) on Top Layer And Pad IC1-6(3426.614mil,2352.756mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2331.383mil|Location2.Y=2342.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2331.383mil|Location2.Y=2342.633mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-6(3426.614mil,2352.756mil) on Top Layer And Pad IC1-7(3426.614mil,2321.26mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2299.887mil|Location2.Y=2311.137mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3436.737mil|Location2.X=3447.987mil|Location1.Y=2299.887mil|Location2.Y=2311.137mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.842mil &lt; 10mil) Between Pad IC1-7(3426.614mil,2321.26mil) on Top Layer And Pad IC1-8(3426.614mil,2289.764mil) on Top Layer [Top Solder] Mask Sliver [1.842mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4517.934mil|Location2.X=4529.184mil|Location1.Y=3629.375mil|Location2.Y=3640.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4517.934mil|Location2.X=4529.184mil|Location1.Y=3629.375mil|Location2.Y=3640.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC3-1(4550mil,3660mil) on Top Layer And Pad IC3-2(4550mil,3610mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4517.934mil|Location2.X=4529.184mil|Location1.Y=3579.375mil|Location2.Y=3590.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4517.934mil|Location2.X=4529.184mil|Location1.Y=3579.375mil|Location2.Y=3590.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC3-2(4550mil,3610mil) on Top Layer And Pad IC3-3(4550mil,3560mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4517.934mil|Location2.X=4529.184mil|Location1.Y=3529.375mil|Location2.Y=3540.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4517.934mil|Location2.X=4529.184mil|Location1.Y=3529.375mil|Location2.Y=3540.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC3-3(4550mil,3560mil) on Top Layer And Pad IC3-4(4550mil,3510mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4732.894mil|Location2.X=4744.144mil|Location1.Y=3529.375mil|Location2.Y=3540.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4732.894mil|Location2.X=4744.144mil|Location1.Y=3529.375mil|Location2.Y=3540.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC3-5(4764.96mil,3510mil) on Top Layer And Pad IC3-6(4764.96mil,3560mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4788.793mil|Location2.X=4800.043mil|Location1.Y=3528.724mil|Location2.Y=3539.974mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4788.793mil|Location2.X=4800.043mil|Location1.Y=3528.724mil|Location2.Y=3539.974mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (7.755mil &lt; 10mil) Between Pad IC3-5(4764.96mil,3510mil) on Top Layer And Via (4820mil,3555mil) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [7.755mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4732.894mil|Location2.X=4744.144mil|Location1.Y=3579.375mil|Location2.Y=3590.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4732.894mil|Location2.X=4744.144mil|Location1.Y=3579.375mil|Location2.Y=3590.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC3-6(4764.96mil,3560mil) on Top Layer And Pad IC3-7(4764.96mil,3610mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4732.894mil|Location2.X=4744.144mil|Location1.Y=3629.375mil|Location2.Y=3640.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4732.894mil|Location2.X=4744.144mil|Location1.Y=3629.375mil|Location2.Y=3640.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC3-7(4764.96mil,3610mil) on Top Layer And Pad IC3-8(4764.96mil,3660mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=3134.375mil|Location2.Y=3145.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=3134.375mil|Location2.Y=3145.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC4-1(4537.52mil,3165mil) on Top Layer And Pad IC4-2(4537.52mil,3115mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=3084.375mil|Location2.Y=3095.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=3084.375mil|Location2.Y=3095.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC4-2(4537.52mil,3115mil) on Top Layer And Pad IC4-3(4537.52mil,3065mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=3034.375mil|Location2.Y=3045.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=3034.375mil|Location2.Y=3045.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC4-3(4537.52mil,3065mil) on Top Layer And Pad IC4-4(4537.52mil,3015mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=3034.375mil|Location2.Y=3045.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=3034.375mil|Location2.Y=3045.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC4-5(4752.48mil,3015mil) on Top Layer And Pad IC4-6(4752.48mil,3065mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=3084.375mil|Location2.Y=3095.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=3084.375mil|Location2.Y=3095.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC4-6(4752.48mil,3065mil) on Top Layer And Pad IC4-7(4752.48mil,3115mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=3134.375mil|Location2.Y=3145.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=3134.375mil|Location2.Y=3145.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC4-7(4752.48mil,3115mil) on Top Layer And Pad IC4-8(4752.48mil,3165mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4480.454mil|Location2.X=4491.704mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4480.454mil|Location2.X=4491.704mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC5-1(4512.52mil,2665mil) on Top Layer And Pad IC5-2(4512.52mil,2615mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4480.454mil|Location2.X=4491.704mil|Location1.Y=2584.375mil|Location2.Y=2595.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4480.454mil|Location2.X=4491.704mil|Location1.Y=2584.375mil|Location2.Y=2595.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC5-2(4512.52mil,2615mil) on Top Layer And Pad IC5-3(4512.52mil,2565mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4480.454mil|Location2.X=4491.704mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4480.454mil|Location2.X=4491.704mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC5-3(4512.52mil,2565mil) on Top Layer And Pad IC5-4(4512.52mil,2515mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4695.414mil|Location2.X=4706.664mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4695.414mil|Location2.X=4706.664mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC5-5(4727.48mil,2515mil) on Top Layer And Pad IC5-6(4727.48mil,2565mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4695.414mil|Location2.X=4706.664mil|Location1.Y=2584.375mil|Location2.Y=2595.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4695.414mil|Location2.X=4706.664mil|Location1.Y=2584.375mil|Location2.Y=2595.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC5-6(4727.48mil,2565mil) on Top Layer And Pad IC5-7(4727.48mil,2615mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4695.414mil|Location2.X=4706.664mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4695.414mil|Location2.X=4706.664mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC5-7(4727.48mil,2615mil) on Top Layer And Pad IC5-8(4727.48mil,2665mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=2124.375mil|Location2.Y=2135.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=2124.375mil|Location2.Y=2135.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC6-1(4537.52mil,2155mil) on Top Layer And Pad IC6-2(4537.52mil,2105mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=2074.375mil|Location2.Y=2085.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=2074.375mil|Location2.Y=2085.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC6-2(4537.52mil,2105mil) on Top Layer And Pad IC6-3(4537.52mil,2055mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=2024.375mil|Location2.Y=2035.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4505.454mil|Location2.X=4516.704mil|Location1.Y=2024.375mil|Location2.Y=2035.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC6-3(4537.52mil,2055mil) on Top Layer And Pad IC6-4(4537.52mil,2005mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=2024.375mil|Location2.Y=2035.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=2024.375mil|Location2.Y=2035.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC6-5(4752.48mil,2005mil) on Top Layer And Pad IC6-6(4752.48mil,2055mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=2074.375mil|Location2.Y=2085.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=2074.375mil|Location2.Y=2085.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC6-6(4752.48mil,2055mil) on Top Layer And Pad IC6-7(4752.48mil,2105mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=2124.375mil|Location2.Y=2135.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4720.414mil|Location2.X=4731.664mil|Location1.Y=2124.375mil|Location2.Y=2135.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (6.173mil &lt; 10mil) Between Pad IC6-7(4752.48mil,2105mil) on Top Layer And Pad IC6-8(4752.48mil,2155mil) on Top Layer [Top Solder] Mask Sliver [6.173mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3639.375mil|Location2.X=3650.625mil|Location1.Y=2457.875mil|Location2.Y=2469.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3639.375mil|Location2.X=3650.625mil|Location1.Y=2457.875mil|Location2.Y=2469.125mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (4.072mil &lt; 10mil) Between Via (3614mil,2462mil) from Top Layer to Bottom Layer And Via (3676mil,2465mil) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [4.072mil] / [Bottom Solder] Mask Sliver [4.072mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDJTAZ3FL2ENIOIK2GKIJKEJOAZGFUUGZ0TNPVGIBG0BYKL5X2X4WK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.335mil|Location2.X=2595.585mil|Location1.Y=2573.391mil|Location2.Y=2584.641mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.335mil|Location2.X=2595.585mil|Location1.Y=2573.391mil|Location2.Y=2584.641mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.874mil &lt; 10mil) Between Pad Q1-1(2570.276mil,2596.732mil) on Top Layer And Track (2589.96mil,2533.74mil)(2589.96mil,2571.142mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.874mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.335mil|Location2.X=2595.585mil|Location1.Y=2608.823mil|Location2.Y=2620.073mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.335mil|Location2.X=2595.585mil|Location1.Y=2608.823mil|Location2.Y=2620.073mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.874mil &lt; 10mil) Between Pad Q1-1(2570.276mil,2596.732mil) on Top Layer And Track (2589.96mil,2622.322mil)(2589.96mil,2787.678mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.874mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.335mil|Location2.X=2595.585mil|Location1.Y=2789.927mil|Location2.Y=2801.177mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.335mil|Location2.X=2595.585mil|Location1.Y=2789.927mil|Location2.Y=2801.177mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.874mil &lt; 10mil) Between Pad Q1-2(2570.276mil,2813.268mil) on Top Layer And Track (2589.96mil,2622.322mil)(2589.96mil,2787.678mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.874mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.335mil|Location2.X=2595.585mil|Location1.Y=2825.359mil|Location2.Y=2836.609mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.335mil|Location2.X=2595.585mil|Location1.Y=2825.359mil|Location2.Y=2836.609mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.874mil &lt; 10mil) Between Pad Q1-2(2570.276mil,2813.268mil) on Top Layer And Track (2589.96mil,2838.858mil)(2589.96mil,2876.26mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.874mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2454.415mil|Location2.X=2465.665mil|Location1.Y=2789.927mil|Location2.Y=2801.177mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2454.415mil|Location2.X=2465.665mil|Location1.Y=2789.927mil|Location2.Y=2801.177mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.874mil &lt; 10mil) Between Pad Q1-3(2479.724mil,2813.268mil) on Top Layer And Track (2460.04mil,2622.322mil)(2460.04mil,2787.678mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.874mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2454.415mil|Location2.X=2465.665mil|Location1.Y=2825.359mil|Location2.Y=2836.609mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2454.415mil|Location2.X=2465.665mil|Location1.Y=2825.359mil|Location2.Y=2836.609mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.874mil &lt; 10mil) Between Pad Q1-3(2479.724mil,2813.268mil) on Top Layer And Track (2460.04mil,2838.858mil)(2460.04mil,2876.26mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.874mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2454.415mil|Location2.X=2465.665mil|Location1.Y=2573.391mil|Location2.Y=2584.641mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2454.415mil|Location2.X=2465.665mil|Location1.Y=2573.391mil|Location2.Y=2584.641mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.874mil &lt; 10mil) Between Pad Q1-4(2479.724mil,2596.732mil) on Top Layer And Track (2460.04mil,2533.74mil)(2460.04mil,2571.142mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.874mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2454.415mil|Location2.X=2465.665mil|Location1.Y=2608.823mil|Location2.Y=2620.073mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer\Power_Inveter\PCB Design and Schematic\H-Bridge Controller\H-Bridge Controller.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2454.415mil|Location2.X=2465.665mil|Location1.Y=2608.823mil|Location2.Y=2620.073mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.874mil &lt; 10mil) Between Pad Q1-4(2479.724mil,2596.732mil) on Top Layer And Track (2460.04mil,2622.322mil)(2460.04mil,2787.678mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.874mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

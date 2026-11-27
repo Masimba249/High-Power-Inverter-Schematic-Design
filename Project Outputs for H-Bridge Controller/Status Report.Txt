@@ -1,0 +1,22 @@
+Output: Gerber X2 Files
+Type  : GerberX2
+From  : Variant [[No Variations]] of Project [H-Bridge Controller.PrjPcb]
+   Generated File[H-Bridge Controller_Copper_Signal_Top.gbr]
+   Generated File[H-Bridge Controller_Copper_Signal_Bot.gbr]
+   Generated File[H-Bridge Controller_Legend_Top.gbr]
+   Generated File[H-Bridge Controller_Legend_Bot.gbr]
+   Generated File[H-Bridge Controller_Soldermask_Top.gbr]
+   Generated File[H-Bridge Controller_Soldermask_Bot.gbr]
+   Generated File[H-Bridge Controller_Paste_Top.gbr]
+   Generated File[H-Bridge Controller_Paste_Bot.gbr]
+   Generated File[H-Bridge Controller_Profile.gbr]
+   Generated File[H-Bridge Controller_NPTH_Drill.gbr]
+   Generated File[H-Bridge Controller_PTH_Drill.gbr]
+   Generated File[H-Bridge Controller.EXTREP]
+   Generated File[H-Bridge Controller.REP]
+
+
+Files Generated   : 13
+Documents Printed : 0
+
+Finished Output Generation At 1:18:42 PM On 8/26/2024
